@@ -214,6 +214,170 @@
             <tr><td>Lvl 1249-1280</td><td>122183</td></tr>
         </table>
 
+        <!-- BASELINE RESEARCH SECTION -->
+        <h2>Baseline Research: Establishing Authentic Sensor Behavior</h2>
+
+        <h3>Objective</h3>
+        <p>Establish that CMOS sensor noise characteristics are inherent to the hardware and independent of scene content.</p>
+
+        <h3>Methodology</h3>
+        <p>We captured images of featureless sky using a <strong>Canon 5D Mark II</strong> to simulate worst-case conditions for histogram variance. A uniform, low-contrast subject like open sky minimizes scene-driven tonal variation, isolating the sensor's intrinsic noise behavior.</p>
+
+        <h3>Understanding Optical Black (OB) Pixels</h3>
+        <p><strong>What They Are:</strong> Optical Black pixels are physically masked photosites located at the periphery of the CMOS sensor die. Covered by an opaque metal shield, these pixels receive no photons and measure the sensor's baseline signal in complete darkness.</p>
+
+        <p><strong>Physical Placement:</strong> On Canon sensors, OB pixels occupy rows and columns along the sensor edges—outside the active image area.</p>
+
+        <p><strong>Calibration Function:</strong> OB pixels calibrate for:</p>
+        <ul>
+            <li><strong>Dark Current</strong> — Thermally generated electrons accumulating independent of light exposure</li>
+            <li><strong>Read Noise</strong> — Electronic noise from analog-to-digital conversion and pixel readout circuitry</li>
+            <li><strong>Fixed Pattern Noise (FPN)</strong> — Manufacturing-induced pixel-to-pixel variations</li>
+            <li><strong>Bias/Offset Voltage</strong> — Baseline DC offset applied before digitization</li>
+        </ul>
+
+        <p><strong>Reference Level:</strong> The camera firmware calculates the mean OB value (approximately 1024 in 14-bit Canon RAW) as the "zero light" reference point.</p>
+
+        <h3>Baseline Set 1: IMG_3564.CR2</h3>
+        <p>Plain sky with tree reference — Canon 5D Mark II</p>
+        <img src="images/baseline/sky_tree.png" alt="Baseline Set 1: Plain sky with tree - Canon 5D Mark II">
+        <img src="images/baseline/sky_tree_histo.png" alt="14-bit Linear Audit IMG_3564 - OB center 1025, Gap 20, Lower bins populated">
+
+        <table>
+            <tr><th>Parameter</th><th>Value</th></tr>
+            <tr><td>OB Center</td><td>1025</td></tr>
+            <tr><td>Payload Start (p0.05)</td><td>1045</td></tr>
+            <tr><td>Gap</td><td>20 levels</td></tr>
+            <tr><td>Lower Bin Population</td><td><strong>Present</strong></td></tr>
+        </table>
+
+        <h3>Baseline Set 2: IMG_3560.CR2</h3>
+        <p>Featureless sky — Canon 5D Mark II</p>
+        <img src="images/baseline/sky_featureless.jpeg" alt="Baseline Set 2: Featureless sky - Canon 5D Mark II">
+        <img src="images/baseline/sky_featureless_histo.png" alt="14-bit Linear Audit IMG_3560 - OB center 1024, Gap 9, Lower bins populated">
+
+        <table>
+            <tr><th>Parameter</th><th>Value</th></tr>
+            <tr><td>OB Center</td><td>1024</td></tr>
+            <tr><td>Payload Start (p0.05)</td><td>1033</td></tr>
+            <tr><td>Gap</td><td>9 levels</td></tr>
+            <tr><td>Lower Bin Population</td><td><strong>Present</strong></td></tr>
+        </table>
+
+        <h3>Baseline Finding</h3>
+        <p>Despite featureless subjects representing worst-case conditions for histogram variance, both captures show <strong>populated lower bins</strong> with continuous noise distribution from OB into the payload region. This confirms sensor noise is a hardware constant independent of scene content.</p>
+
+        <!-- SYNTHETIC CR2 GENERATION SECTION -->
+        <h2>Generating Synthetic Cloud CR2: The Histogram Gap</h2>
+
+        <h3>Objective</h3>
+        <p>Demonstrate that synthetic CR2 files created by inserting external images produce a detectable histogram anomaly—the missing noise floor.</p>
+
+        <h3>Methodology</h3>
+        <p>To replicate the methodology used in the Jonas synthetic image fraud, we captured screenshots from a public YouTube channel ("Flying Through Clouds — 4K UHD Amazing Nature Screensaver" by Aerial Earth) and inserted them into CR2 container files.</p>
+
+        <h3>Synthetic Set 1: CL1.CR2</h3>
+        <p>Source: YouTube screenshot — aerial clouds over fog</p>
+        <img src="images/baseline/synthetic_yt1.jpeg" alt="Synthetic Set 1: YouTube screenshot - aerial clouds">
+        <img src="images/baseline/synthetic_yt1_histo.jpeg" alt="CL1.CR2 histogram showing empty lower bins - synthetic fingerprint">
+
+        <table>
+            <tr><th>Parameter</th><th>Value</th></tr>
+            <tr><td>Black Level</td><td>1024</td></tr>
+            <tr><td>Payload Start</td><td>~1500</td></tr>
+            <tr><td>Lower Bins (1024-1500)</td><td><strong>Empty</strong></td></tr>
+            <tr><td>Verdict</td><td><strong>Synthetic</strong></td></tr>
+        </table>
+        <p><strong>Download:</strong> <a href="https://drive.google.com/file/d/13dO-0Q_ZWRr5_vVCheSEGuts5SSkUns7/view" target="_blank">CL1.CR2</a></p>
+
+        <h3>Synthetic Set 2: Cl.CR2</h3>
+        <p>Source: YouTube screenshot — dramatic mountain clouds</p>
+        <img src="images/baseline/synthetic_yt2.jpeg" alt="Synthetic Set 2: YouTube screenshot - mountain clouds">
+        <img src="images/baseline/synthetic_yt2_histo.jpeg" alt="Cl.CR2 histogram showing empty lower bins with gap annotation">
+
+        <table>
+            <tr><th>Parameter</th><th>Value</th></tr>
+            <tr><td>Black Level</td><td>1024</td></tr>
+            <tr><td>Payload Start</td><td>~1500</td></tr>
+            <tr><td>Lower Bins (1024-1500)</td><td><strong>Empty</strong></td></tr>
+            <tr><td>Verdict</td><td><strong>Synthetic</strong></td></tr>
+        </table>
+        <p><strong>Download:</strong> <a href="https://drive.google.com/file/d/1Ds6ir2ylhxxqypueUusYxRsXIZCp9ayM/view" target="_blank">Cl.CR2</a></p>
+
+        <h3>Synthetic Set 3: Cl4.CR2</h3>
+        <p>Source: Aerial photograph — islands/coastline from airplane</p>
+        <img src="images/baseline/synthetic_aerial.jpeg" alt="Synthetic Set 3: Aerial photograph - islands coastline">
+        <img src="images/baseline/synthetic_aerial_histo.jpeg" alt="Cl4.CR2 histogram showing empty lower bins">
+
+        <table>
+            <tr><th>Parameter</th><th>Value</th></tr>
+            <tr><td>Black Level</td><td>1024</td></tr>
+            <tr><td>Payload Start</td><td>~1500</td></tr>
+            <tr><td>Lower Bins (1024-1500)</td><td><strong>Empty</strong></td></tr>
+            <tr><td>Verdict</td><td><strong>Synthetic</strong></td></tr>
+        </table>
+        <p><strong>Download:</strong> <a href="https://drive.google.com/file/d/1kkz0De1wMItG3GQriAPTjaHo6i_A65vg/view" target="_blank">Cl4.CR2</a></p>
+
+        <h3>Synthetic Finding</h3>
+        <p>All three synthetic CR2 files exhibit the same forensic fingerprint:</p>
+        <ul>
+            <li><strong>Empty lower bins</strong> — The region between Black Level (1024) and ~1500 contains no pixel data</li>
+            <li><strong>Abrupt payload start</strong> — Data begins sharply without the gradual noise transition seen in authentic captures</li>
+            <li><strong>Missing sensor noise floor</strong> — Real CMOS sensors always produce read noise that populates these bins</li>
+        </ul>
+
+        <!-- ULTIMATE FORGERY TEST SECTION -->
+        <h2>The Ultimate Forgery Test: Original Preview Re-Insertion</h2>
+
+        <h3>Objective</h3>
+        <p>To conclusively validate our detection methodology, we performed the definitive test: taking pristine, authentic CR2 files with no histogram gap, extracting their own embedded JPEG preview, and re-inserting that preview back into the CR2 container.</p>
+
+        <p><strong>Hypothesis:</strong> If the histogram gap is a reliable indicator of synthetic manipulation, it must appear even when using image data derived from the original authentic capture itself.</p>
+
+        <h3>Methodology</h3>
+        <ol>
+            <li><strong>Source File:</strong> IMG_3564.CR2 — Pristine original with confirmed populated lower bins</li>
+            <li><strong>Extraction:</strong> Embedded JPEG preview extracted from the CR2 container</li>
+            <li><strong>Re-Insertion:</strong> Extracted JPEG inserted back into a CR2 container using the same process employed in Jonas-style synthetic image creation</li>
+            <li><strong>Analysis:</strong> 14-bit linear histogram examined for noise floor characteristics</li>
+        </ol>
+
+        <h3>Result: IMG_3564_reinserted.CR2</h3>
+        <img src="images/baseline/reinserted_img.jpeg" alt="Re-inserted image - same visual content as original">
+        <img src="images/baseline/reinserted_histo.jpeg" alt="IMG_3564_reinserted.CR2 histogram showing gap despite original source">
+
+        <table>
+            <tr><th>Parameter</th><th>Original</th><th>Re-Inserted</th></tr>
+            <tr><td>Lower Bins (1024-1100)</td><td><strong>Populated</strong></td><td><strong>Empty</strong></td></tr>
+            <tr><td>Noise Floor</td><td><strong>Present</strong></td><td><strong>Absent</strong></td></tr>
+            <tr><td>Gap</td><td><strong>None</strong></td><td><strong>~500 levels</strong></td></tr>
+            <tr><td>Verdict</td><td><strong>Authentic</strong></td><td><strong>Synthetic</strong></td></tr>
+        </table>
+
+        <h3>Technical Explanation</h3>
+        <p>The gap appears despite using the <strong>same scene</strong> from the <strong>same camera</strong> at the <strong>same moment</strong>. No external image source was involved—identical visual content.</p>
+
+        <p><strong>Why the gap appears:</strong> The JPEG encoding pipeline permanently destroys sensor-level data:</p>
+        <ul>
+            <li>Demosaicing interpolates RAW Bayer data into RGB</li>
+            <li>White balance and tone curves remap intensity values</li>
+            <li>Lossy compression quantizes and discards sub-threshold information</li>
+            <li>8-bit encoding truncates 14-bit precision</li>
+        </ul>
+
+        <p>When re-inserted, the processed 8-bit JPEG values are scaled back to 14-bit space, but the original sensor noise cannot be reconstructed. The result is a "clean" signal with an abrupt start—the unmistakable fingerprint of synthetic origin.</p>
+
+        <h3>Ultimate Test Conclusion</h3>
+        <p><strong>This proves definitively:</strong></p>
+        <p>Any synthetic imagery created through the same process as the Jonas fake images—regardless of source—will exhibit histogram gaps indicative of:</p>
+        <ul>
+            <li><strong>Sensor floor scrubbing</strong> — The removal of inherent CMOS noise characteristics</li>
+            <li><strong>Synthetic origin</strong> — Image data that did not originate from the sensor's direct capture</li>
+            <li><strong>Manipulated CR2 files</strong> — RAW containers with replaced payload data</li>
+        </ul>
+
+        <p>The histogram gap is not dependent on the quality, source, or sophistication of the inserted image. It is an <strong>unavoidable artifact</strong> of any insertion process, making it a forensically reliable indicator of CR2 manipulation.</p>
+
         <h2>Jonas Fake Cloud Image histograms (Red)</h2>
 
         <p><strong>The Histogram 'Fingerprint' of Fraud</strong>—Jonas 14 bit RAW histograms scream fraud. They have no sensor shot or thermal noise, it's just hollowed out container with all essential elemnts removed, and replaced carefully with just a fragile image that has no dynamic range so it can survive the image to RAW transformation, and back to image. This exposes the manipulation. Notice the isolated, narrow signal spike (the 'weak image'), but look closely at what is missing: the <strong>Noise Floor</strong>.</p>
