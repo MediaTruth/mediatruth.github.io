@@ -9,7 +9,7 @@
 - [Social Media Complicity Analysis](https://mediatruth.github.io/articles/SMPlatform-complicity.html): Analysis of platform moderation around legacy Canon RAW CR2 vulnerability disclosures.
 
 ## Public GitHub Repositories (`https://github.com/MediaTruth`)
-- [Canon_CR2_Hack](https://github.com/MediaTruth/Canon_CR2_Hack) ([Web Portal](https://mediatruth.github.io/Canon_CR2_Hack/) | [llms-full.txt](https://mediatruth.github.io/Canon_CR2_Hack/llms-full.txt)): Technical briefing and defensive forensics documentation on Canon EOS 5D Mark II / Mark III firmware execution (`AUTOEXEC.BIN`), CP15 I-Cache ROM hooking, DIGIC 4 `EDMAC` raw SDRAM buffer interception, `JPCORE` `.CR2` packaging, optical black geometry inspection, archived Magic Lantern reference source, and 19 known forged `.CR2` forensic samples.
+- [Canon_CR2_Hack](https://github.com/MediaTruth/Canon_CR2_Hack) ([Web Portal](https://mediatruth.github.io/Canon_CR2_Hack/) | [reference.md](https://mediatruth.github.io/Canon_CR2_Hack/reference.md)): Technical briefing and defensive forensics documentation on Canon EOS 5D Mark II / Mark III firmware execution (`AUTOEXEC.BIN`), CP15 I-Cache ROM hooking, DIGIC 4 `EDMAC` raw SDRAM buffer interception, `JPCORE` `.CR2` packaging, optical black geometry inspection, archived Magic Lantern reference source, and 19 known forged `.CR2` forensic samples.
   - [Full Technical Briefing (`Readme.md`)](https://github.com/MediaTruth/Canon_CR2_Hack/blob/main/Readme.md)
   - [Evidence Log (`Evidence.md`)](https://github.com/MediaTruth/Canon_CR2_Hack/blob/main/Evidence.md)
   - [Capability Proof Matrix (`capability_proof_matrix.md`)](https://github.com/MediaTruth/Canon_CR2_Hack/blob/main/capability_proof_matrix.md)
