@@ -12,6 +12,7 @@
     <meta property="og:description" content="Independent digital forensics research exposing media manipulation with empirical evidence.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://mediatruth.github.io/">
+    <link rel="canonical" href="https://mediatruth.github.io/">
 
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image">
@@ -25,6 +26,10 @@
         "@type": "ResearchOrganization",
         "name": "MediaTruth",
         "url": "https://mediatruth.github.io",
+        "sameAs": [
+            "https://github.com/MediaTruth",
+            "https://github.com/MediaTruth/Canon_CR2_Hack"
+        ],
         "description": "Independent digital forensics research organization focused on exposing media manipulation through empirical analysis.",
         "foundingDate": "2024",
         "areaServed": "Global",
@@ -169,6 +174,34 @@
                 <span class="case-badge analysis">Analysis</span>
                 <h3>Social Media Complicit in Hiding Canon RAW Editing Vulnerability?</h3>
                 <p>A security disclosure about legacy RAW CR2 image hacking on social media gets deleted. Why does forensic security research trigger instant termination?</p>
+            </a>
+        </section>
+
+        <section class="cases">
+            <h2>Public Research Repositories</h2>
+
+            <a href="https://github.com/MediaTruth/Canon_CR2_Hack" class="case-card">
+                <span class="case-badge fraud">Firmware &amp; RAW Forensics</span>
+                <h3>Canon_CR2_Hack — EOS 5D Mark II / III EDMAC &amp; Post-Sensor .CR2 Injection</h3>
+                <p>Technical briefing, capability proof matrix, EDMAC hook architecture, optical black geometry inspector, Magic Lantern reference source, and known forged CR2 forensic hashes and samples.</p>
+            </a>
+
+            <a href="https://github.com/MediaTruth/CR2-Editor" class="case-card">
+                <span class="case-badge analysis">CR2 Tooling</span>
+                <h3>CR2-Editor &amp; Bayer CFA Scripts</h3>
+                <p>Python tooling documenting Canon CR2 RAW container structure, Bayer CFA conversion, and sensor-buffer re-insertion analysis.</p>
+            </a>
+
+            <a href="https://github.com/MediaTruth/Noise-Generator" class="case-card">
+                <span class="case-badge analysis">Synthetic Noise</span>
+                <h3>Noise-Generator — Band-Limited Grain &amp; Bandpass Modeling</h3>
+                <p>Empirical modeling of synthetic band-limited grain and Gaussian bandpass filtering in forensic video and image testing.</p>
+            </a>
+
+            <a href="https://github.com/MediaTruth" class="case-card">
+                <span class="case-badge analysis">GitHub Index</span>
+                <h3>All MediaTruth Public Repositories</h3>
+                <p>Browse all public forensic tools, datasets, and research mirrors under github.com/MediaTruth (also indexed at /llms.txt).</p>
             </a>
         </section>
     </main>
