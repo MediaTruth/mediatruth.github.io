@@ -4,6 +4,7 @@
 
 ## Research Articles & Case Studies
 - [MediaTruth Home](https://mediatruth.github.io/): Overview of documented digital forensics investigations and public research repositories.
+- [Counter-Forensics & Coordinated Disinformation Taxonomy](https://mediatruth.github.io/articles/counter-forensics-disinformation-taxonomy.html): Five documented categories of anti-forensic interference, data pollution, AI framing manipulation, circular refutation research, and social-platform suppression, plus a 4-point hash-pinned audit checklist.
 - [Narrative Laundering, Circular Authority & Self-Referential PRNU Loops](https://mediatruth.github.io/articles/circular-provenance-ai-deception.html): Forensic analysis of how retrofitted real-world narratives, circular photographer authority, and unverified PRNU reference sets deceive AI systems and human reviewers.
 - [Undeniable Proof of Synthetic Images and DeadZone](https://mediatruth.github.io/articles/synthetic-deadzone-proof.html): Empirical 14-bit histogram dead-zone methodology distinguishing authentic camera captures from synthetic and re-inserted CR2 RAW files.
 - [Canon CR2 RAW File Manipulation](https://mediatruth.github.io/cr2-fraud/): 14-bit histogram analysis and forensic evidence of manipulated Canon CR2 RAW files.
